@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import { AlignLeft } from 'lucide-react';
 
 interface HeadingItem {
@@ -9,31 +9,8 @@ interface HeadingItem {
   level: number;
 }
 
-export function TableOfContents({ content }: { content: string }) {
+export function TableOfContents({ headings }: { headings: HeadingItem[] }) {
   const [activeId, setActiveId] = useState<string>('');
-
-  // Parse h2 and h3 from markdown text
-  const headings = useMemo<HeadingItem[]>(() => {
-    const lines = content.split('\n');
-    const items: HeadingItem[] = [];
-
-    lines.forEach((line) => {
-      const h2Match = line.match(/^##\s+(.+)$/);
-      const h3Match = line.match(/^###\s+(.+)$/);
-
-      if (h2Match) {
-        const text = h2Match[1].replace(/[*_`]/g, '').trim();
-        const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-        items.push({ id, text, level: 2 });
-      } else if (h3Match) {
-        const text = h3Match[1].replace(/[*_`]/g, '').trim();
-        const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-        items.push({ id, text, level: 3 });
-      }
-    });
-
-    return items;
-  }, [content]);
 
   useEffect(() => {
     // Scroll spy
@@ -42,11 +19,11 @@ export function TableOfContents({ content }: { content: string }) {
         .map((item) => document.getElementById(item.id))
         .filter((el): el is HTMLElement => el !== null);
 
-      const scrollPosition = window.scrollY + 140;
+      const scrollPosition = 140;
 
       for (let i = headingElements.length - 1; i >= 0; i--) {
         const el = headingElements[i];
-        if (el.offsetTop <= scrollPosition) {
+        if (el.getBoundingClientRect().top <= scrollPosition) {
           setActiveId(el.id);
           return;
         }
@@ -64,7 +41,7 @@ export function TableOfContents({ content }: { content: string }) {
   if (headings.length === 0) return null;
 
   return (
-    <nav className="p-5 rounded-2xl glass-card border border-white/60 dark:border-white/10 bg-white/70 dark:bg-stone-900/60 shadow-sm backdrop-blur-md">
+    <nav className="py-5 border-y border-stone-300 dark:border-stone-700 max-h-[55vh] overflow-y-auto">
       <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-wider uppercase text-stone-600 dark:text-stone-400 mb-4">
         <AlignLeft className="w-4 h-4 text-brand-600 dark:text-brand-400" />
         Table of Contents
@@ -79,16 +56,6 @@ export function TableOfContents({ content }: { content: string }) {
             >
               <a
                 href={`#${item.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  const target = document.getElementById(item.id);
-                  if (target) {
-                    window.scrollTo({
-                      top: target.offsetTop - 100,
-                      behavior: 'smooth',
-                    });
-                  }
-                }}
                 className={`block py-1 transition-all text-xs sm:text-sm ${
                   isActive
                     ? 'text-brand-600 dark:text-brand-400 font-semibold translate-x-1'

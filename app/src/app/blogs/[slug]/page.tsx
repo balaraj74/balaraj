@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Clock, Calendar, Share2, Sparkles, BookOpen } from 'lucide-react';
+import { ArrowLeft, Clock, Calendar, Share2, BookOpen } from 'lucide-react';
 import { marked } from 'marked';
 import Footer from '@/components/Footer';
 import { Navigation } from '@/components/Navigation';
@@ -51,7 +51,7 @@ export async function generateStaticParams() {
   return Array.from(slugs).map((slug) => ({ slug }));
 }
 
-function renderArticleHtml(rawMarkdown: string): string {
+function renderArticleHtml(rawMarkdown: string) {
   // Convert {% embed https://youtu.be/... %} to responsive iframe
   const content = rawMarkdown.replace(
     /\{%\s*embed\s+(https?:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)[^\s]*)\s*%\}/g,
@@ -65,19 +65,27 @@ function renderArticleHtml(rawMarkdown: string): string {
   const parsed = (marked.parse(content, { async: false }) as string).replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>\s*/, '');
 
   // Add id attributes to h2 and h3 for Table of Contents navigation
+  const headings: {id: string; text: string; level: number}[] = [];
+  const used = new Set<string>();
   const withIds = parsed.replace(
     /<(h[23])>(.*?)<\/\1>/g,
     (_match, tag, innerText) => {
-      const plainText = innerText.replace(/<[^>]*>/g, '').trim();
-      const id = plainText
+      const plainText = innerText.replace(/<[^>]*>/g, '').trim()
+        .replace(/&#39;|&#x27;/gi, "'").replace(/&quot;/g, '"')
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+      const base = plainText
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/(^-|-$)/g, '');
+      let id = base || 'section';
+      for (let i = 2; used.has(id); i++) id = (base || 'section') + '-' + i;
+      used.add(id);
+      headings.push({ id, text: plainText, level: Number(tag[1]) });
       return `<${tag} id="${id}">${innerText}</${tag}>`;
     }
   );
 
-  return withIds;
+  return { htmlContent: withIds, headings };
 }
 
 export default async function BlogPage(props: { params: Promise<{ slug: string }> }) {
@@ -105,12 +113,12 @@ export default async function BlogPage(props: { params: Promise<{ slug: string }
     },
   };
 
-  const htmlContent = renderArticleHtml(postData.content);
+  const { htmlContent, headings } = renderArticleHtml(postData.content);
 
   return (
     <>
     <Navigation />
-    <main className="min-h-screen bg-[#F7F4EE] dark:bg-[#0c0a09] text-stone-900 dark:text-white pt-28 pb-28 px-4 sm:px-6 lg:px-8 transition-colors relative">
+    <main className="min-h-screen site-page text-stone-900 dark:text-white page-inset transition-colors relative">
       {/* Sticky top reading progress bar */}
       <ReadingProgressBar />
 
@@ -131,22 +139,21 @@ export default async function BlogPage(props: { params: Promise<{ slug: string }
         }}
       />
 
-      <div className="max-w-7xl mx-auto">
+      <div className="journal">
         {/* Navigation Breadcrumb */}
-        <div className="mb-10">
+        <div>
           <Link
             href="/blogs"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-stone-600 dark:text-stone-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors group"
+            className="page-back group"
           >
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to All Articles
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> All articles
           </Link>
         </div>
 
         {/* Article Header */}
-        <header className="hero-rise max-w-4xl mb-10">
+        <header className="article-head hero-rise mb-10">
           <div className="flex flex-wrap items-center gap-3 mb-5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold uppercase tracking-wider bg-brand-500/10 text-brand-700 dark:text-brand-400 border border-brand-500/20">
-              <Sparkles className="w-3 h-3" />
+            <span className="text-xs font-mono uppercase tracking-wider text-brand-700 dark:text-brand-300">
               {postData.category}
             </span>
             <span className="flex items-center gap-1.5 text-xs font-mono text-stone-600 dark:text-stone-400">
@@ -160,7 +167,7 @@ export default async function BlogPage(props: { params: Promise<{ slug: string }
             </span>
           </div>
 
-          <h1 className="text-[clamp(2rem,5vw,3.75rem)] font-serif font-bold tracking-tight text-stone-900 dark:text-white leading-[1.1] mb-6">
+          <h1 className="page-title detail-title mb-6">
             {postData.title}
           </h1>
 
@@ -201,7 +208,7 @@ export default async function BlogPage(props: { params: Promise<{ slug: string }
         {/* Main Content Layout with Sticky TOC Sidebar */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Article Body */}
-          <article className="lg:col-span-8 max-w-none">
+          <article className="lg:col-span-8 min-w-0 max-w-none">
             <ProseReveal html={htmlContent} />
 
             {/* Author Bio Box */}
@@ -213,7 +220,7 @@ export default async function BlogPage(props: { params: Promise<{ slug: string }
 
           {/* Sticky Sidebar on Desktop */}
           <aside className="hidden lg:block lg:col-span-4 sticky top-28 space-y-6">
-            <TableOfContents content={postData.content} />
+            <TableOfContents headings={headings} />
 
             <div className="p-5 rounded-2xl glass-card border border-white/60 dark:border-white/10 bg-white/70 dark:bg-stone-900/60 shadow-sm backdrop-blur-md">
               <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-wider uppercase text-stone-600 dark:text-stone-400 mb-3">
@@ -246,7 +253,7 @@ export default async function BlogPage(props: { params: Promise<{ slug: string }
         </div>
       </div>
     </main>
-    <Footer />
+    <Footer compact />
     </>
   );
 }

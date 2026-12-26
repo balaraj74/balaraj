@@ -37,9 +37,9 @@ export const globalKeywords = [
 export const staticSeo = {
   home: {
     path: "/",
-    title: "Balaraj R | AI/ML Engineer | Full Stack Developer | Portfolio",
+    title: "Balaraj R | Freelance Full-Stack Developer & AI Engineer",
     description:
-      "Portfolio of Balaraj R (Balu), AI/ML engineer and full stack developer building healthcare AI, agriculture AI, Edge AI, and intelligent systems.",
+      "Hire Balaraj R for websites, mobile apps, AI integrations and workflow automation. Based in Bengaluru and available for remote projects worldwide.",
     keywords: globalKeywords,
   },
   about: {
@@ -171,7 +171,7 @@ export const projectSeo = {
       "AgriSence was built to solve critical delays in crop disease identification. By leveraging GCP serverless functions and Gemini AI, it analyzes crop imagery and provides real-time, localized actionable advice to farmers across India.",
     github: "https://github.com/balaraj74/AgriSence",
     demo: "",
-    image: "/projects/new/agrisence.png",
+    image: "/projects/editorial/agrisence.webp",
     category: "AgricultureApplication",
     details: {
       problem:
@@ -198,7 +198,7 @@ export const projectSeo = {
       ],
       visuals: [
         {
-          src: "/projects/new/agrisence.png",
+          src: "/projects/editorial/agrisence.webp",
           alt: "AgriSence crop disease detection dashboard",
           caption: "AgriSence crop intelligence workflow",
         },
@@ -226,7 +226,7 @@ export const projectSeo = {
       "CareerLens is a sophisticated 32-microservice platform that deeply analyzes professional profiles. It uses semantic search and multi-agent reasoning to build 5-year optimized career trajectories, earning a National Hackathon victory.",
     github: "https://github.com/balaraj74/careerlens",
     demo: "",
-    image: "/projects/new/careerlens.png",
+    image: "/projects/editorial/careerlens.webp",
     category: "BusinessApplication",
     details: {
       problem:
@@ -253,7 +253,7 @@ export const projectSeo = {
       ],
       visuals: [
         {
-          src: "/projects/new/careerlens.png",
+          src: "/projects/editorial/careerlens.webp",
           alt: "Career Lens AI career intelligence platform preview",
           caption: "Career Lens recommendation engine preview",
         },
@@ -281,7 +281,7 @@ export const projectSeo = {
       "Darwin is a full-stack multi-agent AI system designed to act as an executive board for startup founders. It simulates rigorous boardroom debate across 5 specialized AI personas to stress-test business models, financial models, and go-to-market strategies.",
     github: "https://github.com/balaraj74/darwin",
     demo: "",
-    image: "/projects/new/darwin.png",
+    image: "/projects/editorial/darwin.webp",
     category: "BusinessApplication",
     details: {
       problem:
@@ -308,7 +308,7 @@ export const projectSeo = {
       ],
       visuals: [
         {
-          src: "/projects/new/darwin.png",
+          src: "/projects/editorial/darwin.webp",
           alt: "Darwin AI Executive Board interface preview",
           caption: "Darwin multi-agent debate dashboard",
         },
@@ -390,7 +390,7 @@ export const projectSeo = {
       "TaskForze delivers enterprise-grade workflow orchestration by coordinating distributed autonomous agents that dynamically plan, execute, verify, and iterate on complex multi-step technical workflows.",
     github: "https://github.com/balaraj74/taskforze",
     demo: "",
-    image: "/projects/new/taskforze.png",
+    image: "/projects/editorial/taskforze.webp",
     category: "BusinessApplication",
     details: {
       problem:
@@ -417,7 +417,7 @@ export const projectSeo = {
       ],
       visuals: [
         {
-          src: "/projects/new/taskforze.png",
+          src: "/projects/editorial/taskforze.webp",
           alt: "TaskForze Autonomous Agent Swarm Preview",
           caption: "TaskForze dynamic agent orchestration workflow",
         },

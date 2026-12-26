@@ -30,7 +30,7 @@ export function RelatedPosts({
     <div className="mt-16 pt-12 border-t border-stone-200 dark:border-stone-800">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h2 className="text-2xl font-serif font-bold text-stone-900 dark:text-white">
+          <h2 className="text-2xl font-sans font-medium text-stone-900 dark:text-white">
             Continue Reading
           </h2>
           <p className="text-sm text-stone-600 dark:text-stone-400 mt-1">

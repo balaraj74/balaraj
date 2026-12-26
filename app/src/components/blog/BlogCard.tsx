@@ -36,7 +36,7 @@ export function BlogCard({ post, index, wide }: { post: BlogPostData; index: num
           </div>
 
           <div className="flex flex-col flex-1 p-5 sm:p-6">
-            <h3 className={`font-serif font-bold tracking-tight leading-snug text-stone-900 dark:text-white group-hover:text-brand-700 dark:group-hover:text-brand-400 transition-colors ${wide ? 'text-2xl sm:text-3xl' : 'text-xl'}`}>
+            <h3 className={`font-sans font-medium tracking-tight leading-snug text-stone-900 dark:text-white group-hover:text-brand-700 dark:group-hover:text-brand-400 transition-colors ${wide ? 'text-2xl sm:text-3xl' : 'text-xl'}`}>
               <Link href={`/blogs/${post.slug}`} className="after:absolute after:inset-0 after:z-10">{post.title}</Link>
             </h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed line-clamp-3 text-stone-600 dark:text-stone-300">{post.description}</p>

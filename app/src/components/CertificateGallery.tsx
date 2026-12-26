@@ -465,7 +465,7 @@ function CertCard({ cert, index, isInView, onClick }: {
         type: 'spring',
         stiffness: 160,
         damping: 18,
-        delay: Math.min(index * 0.05, 1.2),
+        delay: Math.min(index * 0.04, 0.32),
       }}
       whileHover={{ y: -8, scale: 1.025 }}
       onClick={onClick}
@@ -544,8 +544,8 @@ export default function CertificateGallery() {
         <p className="section-label mx-auto w-fit mb-4">Verified Credentials</p>
         <RevealText
           as="h3"
-          className="text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[1.04] font-serif italic font-medium text-stone-900 dark:text-white tracking-tight mb-4"
-          segments={[{ text: 'Certifications' }, { text: 'Gallery', className: 'gradient-text-cyan' }]}
+          className="text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[1.04] font-sans font-medium text-stone-900 dark:text-white tracking-tight mb-4"
+          segments={[{ text: 'Certificate' }, { text: 'gallery', className: 'font-serif italic text-brand-600 dark:text-brand-300' }]}
         />
         <p className="text-stone-600 dark:text-stone-400 max-w-xl mx-auto text-sm font-medium transition-colors">
           {CERTS.length} certifications across AI, Cloud, Security, and Development. Swipe through them, or open any one at full size.
@@ -598,7 +598,7 @@ export default function CertificateGallery() {
             onClick={() => setViewMode('grid')}
             className={`px-4 py-2 rounded-xl text-xs font-bold tracking-widest uppercase transition-all duration-300 ${
               viewMode === 'grid'
-                ? 'bg-brand-500 text-stone-950 font-black shadow-sm'
+                ? 'bg-brand-500 text-white font-black shadow-sm'
                 : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-stone-800'
             }`}
           >
@@ -608,7 +608,7 @@ export default function CertificateGallery() {
             onClick={() => setViewMode('deck')}
             className={`px-4 py-2 rounded-xl text-xs font-bold tracking-widest uppercase transition-all duration-300 ${
               viewMode === 'deck'
-                ? 'bg-brand-500 text-stone-950 font-black shadow-sm'
+                ? 'bg-brand-500 text-white font-black shadow-sm'
                 : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-stone-800'
             }`}
           >
@@ -646,7 +646,7 @@ export default function CertificateGallery() {
             exit={{ opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.25 }}
           >
-            <CertificateCoverflow key={activeCategory} items={filtered} onOpen={openLightbox} />
+            <CertificateCoverflow key={activeCategory} items={filtered} onOpen={openLightbox} suspended={Boolean(lightboxCert)} />
           </motion.div>
         )}
       </AnimatePresence>

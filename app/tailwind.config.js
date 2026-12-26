@@ -8,12 +8,14 @@ const config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-outfit)', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-playfair)', 'serif'],
+        mono: ['var(--font-geist-mono)', 'monospace'],
+        sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-editorial)', 'serif'],
       },
       colors: {
-        brand: { 50: '#fff6ed', 100: '#ffead5', 200: '#fdd0aa', 300: '#fbad74', 400: '#f9853c', 500: '#f76616', 600: '#d9480f', 700: '#b23a0b', 800: '#8e300e', 900: '#732a10', 950: '#3e1206' },
-        gold: { 200: '#fde68a', 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#a95f06', 800: '#854d0e', 900: '#713f12', 950: '#422006' },
+        stone: { 50: '#f5f8ff', 100: '#eaf0fb', 200: '#d9e2f3', 300: '#c1cee5', 400: '#a3b2ce', 500: '#697893', 600: '#50607d', 700: '#394969', 800: '#233254', 900: '#101937', 950: '#090f22' },
+        brand: { 50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#9ac7ff', 400: '#74aaff', 500: '#365bf2', 600: '#2546d5', 700: '#1c3cbd', 800: '#203588', 900: '#162660', 950: '#0a1640' },
+        gold: { 200: '#fde68a', 300: '#fcd34d', 400: '#FBBF24', 500: '#F59E0B', 600: '#d97706', 700: '#a95f06', 800: '#854d0e', 900: '#713f12', 950: '#422006' },
         ember: { 300: '#fdba74', 400: '#fb923c', 500: '#ea580c', 600: '#c2410c', 700: '#9a3412', 800: '#7c2d12', 900: '#65230f', 950: '#431407' },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

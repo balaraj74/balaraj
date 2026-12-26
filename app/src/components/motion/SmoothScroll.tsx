@@ -10,8 +10,8 @@ let lenis: Lenis | null = null;
 export function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { duration: 1.4 });
-  else el.scrollIntoView({ behavior: 'smooth' });
+  if (lenis) lenis.scrollTo(el, { duration: 0.85 });
+  else el.scrollIntoView({ behavior: 'instant' });
 }
 
 export function MotionRoot({ children }: { children: React.ReactNode }) {

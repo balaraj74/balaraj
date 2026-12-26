@@ -20,7 +20,7 @@ const PROJECT_LINKS = [
   { label: 'TaskForze', href: '/projects/taskforze' },
 ];
 
-export default function Footer() {
+export default function Footer({compact=false}:{compact?:boolean}) {
   const socialLinks = [
     { name: 'GitHub profile', icon: Github, href: 'https://github.com/balaraj74' },
     { name: 'LinkedIn profile', icon: Linkedin, href: 'https://www.linkedin.com/in/balarajr/' },
@@ -30,9 +30,9 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative pb-12 bg-[#EFECE5] dark:bg-[#090706] border-t border-stone-300 dark:border-stone-800 transition-colors">
+    <footer className="relative pb-12 bg-[#eaf0fb] dark:bg-[#060b1b] border-t border-stone-300 dark:border-stone-800 transition-colors">
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-brand-500/20 to-transparent" />
-      <Link href="/contact" data-cursor="Talk" className="block py-10 sm:py-16 border-b border-stone-300 dark:border-stone-800 group">
+      {!compact && <Link href="/contact" data-cursor="Talk" className="block py-10 sm:py-16 border-b border-stone-300 dark:border-stone-800 group">
         <span className="sr-only">Let&apos;s build something real: contact Balaraj R</span>
         <Marquee speed={1.6} ariaHidden>
           {['a', 'b', 'c'].map((key) => (
@@ -41,9 +41,9 @@ export default function Footer() {
             </span>
           ))}
         </Marquee>
-      </Link>
+      </Link>}
 
-      <div className="max-w-[1700px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pt-12">
+      <div className="w-full px-[var(--page-edge)] pt-12">
         <nav aria-label="Footer" className="grid grid-cols-2 sm:flex sm:gap-24 gap-8 mb-12 text-sm">
           {[{ title: 'Site', links: SITE_LINKS }, { title: 'Projects', links: PROJECT_LINKS }].map((column) => (
             <div key={column.title}>

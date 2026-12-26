@@ -10,7 +10,7 @@ export default function ContactPage() {
   return (
     <>
     <Navigation />
-    <main className="min-h-screen bg-[#F7F4EE] dark:bg-[#0c0a09] pt-20 transition-colors">
+    <main className="min-h-screen site-page pt-[var(--bar-height)] transition-colors">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -33,7 +33,7 @@ export default function ContactPage() {
       />
       <ContactSection headingLevel="h1" />
     </main>
-    <Footer />
+    <Footer compact />
     </>
   );
 }

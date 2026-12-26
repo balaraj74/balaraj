@@ -134,7 +134,7 @@ export function CommandPalette() {
       { name: 'About Balaraj — Bio & Credentials', path: '/about' },
       { name: 'Projects — Systems Portfolio', path: '/projects' },
       { name: 'Engineering Blog — Articles & Research', path: '/blogs' },
-      { name: 'Honours & Awards — Hackathons', path: '/#achievements' },
+      { name: 'Honours & Awards — Hackathons', path: '/about#credentials' },
       { name: 'Contact — Connect with Balaraj', path: '/contact' },
     ];
     navSections.forEach((s) => {

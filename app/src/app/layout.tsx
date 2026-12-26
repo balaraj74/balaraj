@@ -11,7 +11,7 @@ import SuppressThreeWarnings from "@/components/SuppressThreeWarnings";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { CommandPalette } from "@/components/CommandPalette";
 
-import { Outfit, Playfair_Display } from "next/font/google";
+import { Instrument_Serif } from "next/font/google";
 import { Cursor } from "@/components/motion/Cursor";
 import { MotionRoot } from "@/components/motion/SmoothScroll";
 
@@ -19,7 +19,8 @@ const geistSans = localFont({
   src: "./fonts/geist-sans.woff2",
   variable: "--font-geist-sans",
   display: "swap",
-  preload: false,
+  weight: "100 900",
+  preload: true,
 });
 
 const geistMono = localFont({
@@ -29,15 +30,10 @@ const geistMono = localFont({
   preload: false,
 });
 
-const outfit = Outfit({
+const displaySerif = Instrument_Serif({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-outfit",
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-editorial",
   display: "swap",
   style: ["normal", "italic"],
 });
@@ -46,8 +42,8 @@ export const metadata: Metadata = buildMetadata(staticSeo.home);
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7F4EE" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0a09" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F8FF" },
+    { media: "(prefers-color-scheme: dark)", color: "#090f22" },
   ],
 };
 
@@ -60,7 +56,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} ${playfair.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${displaySerif.variable} h-full antialiased`}
     >
       <head>
         <link
@@ -71,7 +67,7 @@ export default function RootLayout({
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}if(sessionStorage.getItem('intro')){document.documentElement.dataset.seen='1';}else{sessionStorage.setItem('intro','1');}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}if(location.pathname!=='/'||location.hash||sessionStorage.getItem('intro')){document.documentElement.dataset.seen='1';}else{sessionStorage.setItem('intro','1');}}catch(e){}})();`,
           }}
         />
         <noscript>

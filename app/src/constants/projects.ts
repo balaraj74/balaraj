@@ -27,7 +27,7 @@ export const FEATURED_PROJECTS: Project[] = [
     demo: '#',
     borderColor: 'border-brand-500/30',
     accentColor: 'text-brand-400',
-    image: '/projects/new/darwin.png',
+    image: '/projects/editorial/darwin.webp',
     secondaryImage: '/projects/darwin_secondary_1781205919112.png',
     gradientFrom: 'from-brand-500/10',
     metrics: [
@@ -66,7 +66,7 @@ export const FEATURED_PROJECTS: Project[] = [
     demo: '#',
     borderColor: 'border-brand-500/30',
     accentColor: 'text-brand-400',
-    image: '/projects/new/careerlens.png',
+    image: '/projects/editorial/careerlens.webp',
     secondaryImage: '/projects/careerlens_secondary_1781205941727.png',
     gradientFrom: 'from-brand-500/10',
     metrics: [
@@ -86,7 +86,7 @@ export const FEATURED_PROJECTS: Project[] = [
     demo: '#',
     borderColor: 'border-emerald-500/30',
     accentColor: 'text-emerald-400',
-    image: '/projects/new/agrisence.png',
+    image: '/projects/editorial/agrisence.webp',
     secondaryImage: '/projects/agrisence_secondary_1781205954840.png',
     gradientFrom: 'from-emerald-500/10',
     metrics: [
@@ -123,7 +123,7 @@ export const OTHER_PROJECTS: Project[] = [
     demo: '#',
     borderColor: 'border-amber-500/30',
     accentColor: 'text-amber-400',
-    image: '/projects/new/taskforze.png',
+    image: '/projects/editorial/taskforze.webp',
     metrics: ['5 specialized agents', 'WhatsApp escalation'],
   },
   {

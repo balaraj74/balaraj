@@ -24,7 +24,7 @@ const ringOffset = (index: number, active: number, total: number) => {
   return offset;
 };
 
-export function CertificateCoverflow<T extends CoverflowItem>({ items, onOpen }: { items: T[]; onOpen: (item: T) => void }) {
+export function CertificateCoverflow<T extends CoverflowItem>({ items, onOpen, suspended }: { items: T[]; suspended: boolean; onOpen: (item: T) => void }) {
   const reduced = useReducedMotion();
   const stageRef = useRef<HTMLDivElement>(null);
   const dragged = useRef(false);
@@ -35,12 +35,21 @@ export function CertificateCoverflow<T extends CoverflowItem>({ items, onOpen }:
 
   const total = items.length;
   const step = useCallback((by: number) => setActive((current) => (current + by + total) % total), [total]);
-  const playing = inView && !hovered && !reduced && total > 1;
+  const remaining = useRef(AUTOPLAY_MS);
+  const playing = inView && !suspended && !hovered && !reduced && total > 1;
+
+  useEffect(() => {
+    remaining.current = AUTOPLAY_MS;
+  }, [active]);
 
   useEffect(() => {
     if (!playing) return;
-    const timer = setTimeout(() => step(1), AUTOPLAY_MS);
-    return () => clearTimeout(timer);
+    const start = performance.now();
+    const timer = window.setTimeout(() => step(1), remaining.current);
+    return () => {
+      window.clearTimeout(timer);
+      remaining.current = Math.max(0, remaining.current - (performance.now() - start));
+    };
   }, [active, playing, step]);
 
   useEffect(() => {
@@ -81,6 +90,7 @@ export function CertificateCoverflow<T extends CoverflowItem>({ items, onOpen }:
           return (
             <motion.button
               key={item.id}
+              inert={distance === VISIBLE_SIDE}
               type="button"
               aria-label={isActive ? `View ${item.title} full size` : `Show ${item.title}`}
               data-cursor={isActive ? 'View' : undefined}
@@ -89,7 +99,7 @@ export function CertificateCoverflow<T extends CoverflowItem>({ items, onOpen }:
                 if (isActive) onOpen(item);
                 else step(offset);
               }}
-              initial={{ opacity: 0, x: offset * spacing, scale: 0.6 }}
+              initial={reduced ? false : { opacity: 0, x: offset * spacing, scale: 0.6 }}
               animate={{
                 x: offset * spacing,
                 rotateY: Math.max(-1, Math.min(1, -offset)) * (42 + (distance - 1) * 6),
@@ -125,7 +135,7 @@ export function CertificateCoverflow<T extends CoverflowItem>({ items, onOpen }:
             <span className="inline-block px-3 py-1 rounded-full border border-brand-500/40 bg-brand-500/10 text-[11px] font-bold uppercase tracking-widest text-brand-700 dark:text-brand-300">
               {current.badge}
             </span>
-            <h4 className="mt-3 text-lg sm:text-2xl font-black tracking-tight text-stone-900 dark:text-white">{current.title}</h4>
+            <h4 className="mt-3 text-lg sm:text-2xl font-medium tracking-tight text-stone-900 dark:text-white">{current.title}</h4>
             <p className="mt-1 text-sm font-medium text-stone-600 dark:text-stone-400">{current.issuer} · {current.date}</p>
           </motion.div>
         </AnimatePresence>
@@ -134,7 +144,7 @@ export function CertificateCoverflow<T extends CoverflowItem>({ items, onOpen }:
           <button type="button" onClick={() => step(-1)} aria-label="Previous certificate" className="cert-nav">
             <ChevronLeft className="w-5 h-5" />
           </button>
-          <button type="button" onClick={() => onOpen(current)} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-500 hover:bg-brand-400 text-stone-950 text-xs font-bold uppercase tracking-widest transition-colors">
+          <button type="button" onClick={() => onOpen(current)} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold uppercase tracking-widest transition-colors">
             <ZoomIn className="w-4 h-4" /> View
           </button>
           <button type="button" onClick={() => step(1)} aria-label="Next certificate" className="cert-nav">

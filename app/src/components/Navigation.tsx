@@ -1,12 +1,13 @@
 "use client";
+import Link from 'next/link';
 import { useEffect, useState, useCallback, type MouseEvent } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { motion, AnimatePresence, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Github, Linkedin, Menu, X, Search } from 'lucide-react';
 import { EASE_OUT_EXPO, fadeInUp, staggerContainer } from './shared';
 import { scrollToId } from './motion/SmoothScroll';
 import { ThemeToggle } from './ThemeToggle';
-import { CommandPaletteTrigger } from './CommandPalette';
+
 
 interface NavLink {
   id: string;
@@ -16,12 +17,9 @@ interface NavLink {
 
 const NAV_LINKS: NavLink[] = [
   { id: 'hero', label: 'Home' },
+  { id: 'projects', label: 'Work' },
+  { id: 'services', label: 'Services' },
   { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'journey', label: 'Journey' },
-  { id: 'achievements', label: 'Awards' },
-  { id: 'contact', label: 'Contact' },
   { id: 'blogs', label: 'Blog', route: '/blogs' },
 ];
 
@@ -30,7 +28,7 @@ function ScrollProgressBar() {
   const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 40 });
   return (
     <motion.div
-      className="fixed top-0 inset-x-0 h-[2px] z-[60] origin-left bg-gradient-to-r from-brand-400 via-gold-400 to-ember-500"
+      className="fixed top-0 inset-x-0 h-[2px] z-[60] origin-left bg-gradient-to-r from-brand-400 via-blue-500 to-indigo-500"
       style={{ scaleX }}
     />
   );
@@ -47,9 +45,10 @@ function Logo({ onClick }: { onClick: (e: MouseEvent) => void }) {
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
     >
-      <span className="text-stone-900 dark:text-white font-bold transition-colors">Balaraj</span>
-      <span className="gradient-text-cyan ml-1 font-bold">R</span>
-      <span className="text-stone-600 dark:text-stone-400 text-sm font-sans not-italic font-normal ml-2 hidden sm:inline transition-colors">· Portfolio</span>
+      <svg aria-hidden viewBox="0 0 32 32" className="w-8 h-8 mr-2 text-brand-600" fill="currentColor">
+        {[0,45,90,135].map(n=><rect key={n} x="13.5" y="1" width="5" height="30" transform={'rotate('+n+' 16 16)'}/>)}
+      </svg>
+      <span className="font-sans not-italic tracking-tight text-stone-950 dark:text-white font-bold">Balaraj</span>
     </motion.a>
   );
 }
@@ -61,14 +60,14 @@ interface DesktopNavProps {
 
 function DesktopNav({ activeSection, onLinkClick }: DesktopNavProps) {
   return (
-    <div className="hidden lg:flex items-center gap-0.5">
+    <div className="hidden lg:flex items-center gap-2 absolute left-1/2 -translate-x-1/2">
       {NAV_LINKS.map((link) => (
         <motion.a
           key={link.id}
           href={linkHref(link)}
           aria-current={activeSection === link.id ? 'true' : undefined}
           onClick={(e) => onLinkClick(link, e)}
-          className={`px-3 py-1.5 text-xs font-semibold transition-all duration-300 rounded-lg relative ${
+          className={`px-3 py-1.5 text-sm font-semibold transition-all duration-300 rounded-lg relative ${
             activeSection === link.id
               ? 'text-brand-700 dark:text-brand-400 font-bold'
               : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white'
@@ -79,7 +78,7 @@ function DesktopNav({ activeSection, onLinkClick }: DesktopNavProps) {
           {activeSection === link.id && (
             <motion.div
               layoutId="nav-pill"
-              className="absolute inset-0 bg-brand-500/15 dark:bg-brand-500/20 rounded-lg border border-brand-500/30 dark:border-brand-500/40"
+              className="absolute bottom-0 left-3 right-3 h-[2px] bg-brand-600"
               transition={{ type: 'spring', stiffness: 400, damping: 30 }}
             />
           )}
@@ -179,18 +178,11 @@ export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
-
   const router = useRouter();
   const pathname = usePathname();
 
-  const { scrollY } = useScroll();
-  useMotionValueEvent(scrollY, 'change', (current) => {
-    const previous = scrollY.getPrevious() ?? 0;
-    setHidden(current > previous && current > 160);
-  });
-
   const handleLinkClick = useCallback((link: NavLink, e?: MouseEvent) => {
+    if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
     e?.preventDefault();
     if (link.route) {
       router.push(link.route);
@@ -209,7 +201,7 @@ export function Navigation() {
       const scrollY = window.scrollY;
       setScrolled(scrollY > 20);
 
-      const sections = NAV_LINKS.filter(link => !link.route).map(link => link.id);
+      const sections = [...NAV_LINKS.filter(link => !link.route).map(link => link.id), "contact"];
       const viewportMiddle = scrollY + window.innerHeight / 3;
 
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -230,50 +222,26 @@ export function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const currentLink = pathname.startsWith('/blogs') ? 'blogs' : activeSection;
+  const currentLink = pathname === "/" ? activeSection : pathname.startsWith("/projects") ? "projects" : pathname.split("/")[1];
 
   return (
     <>
       <ScrollProgressBar />
       <motion.nav
         initial={{ y: -100, x: "-50%", opacity: 0 }}
-        animate={{ y: hidden && !menuOpen ? -110 : 0, x: "-50%", opacity: 1 }}
+        animate={{ y: 0, x: "-50%", opacity: 1 }}
         transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-        className={`fixed top-3 left-1/2 w-[96%] max-w-[1700px] z-50 transition-[background-color,border-color,box-shadow] duration-500 rounded-2xl ${
-          scrolled
-            ? 'bg-white/85 dark:bg-stone-950/85 backdrop-blur-2xl border border-white/90 dark:border-stone-800/80 shadow-[0_12px_36px_-6px_rgba(28,25,23,0.1),0_0_0_1px_rgba(255,255,255,0.8)] dark:shadow-[0_12px_36px_-6px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.08)]'
-            : 'bg-white/65 dark:bg-stone-950/65 backdrop-blur-xl border border-white/80 dark:border-stone-800/60 shadow-[0_8px_24px_-4px_rgba(28,25,23,0.06)] dark:shadow-[0_8px_24px_-4px_rgba(0,0,0,0.3)]'
-        }`}
+        className={`fixed top-0 left-1/2 w-full z-50 duration-300 transition-colors ${scrolled?'bg-[#f5f8ff]/95 dark:bg-[#090f22]/95 backdrop-blur-xl shadow-sm':'bg-transparent'}`}
       >
-        <div className="px-4 sm:px-8">
-          <div className="flex items-center justify-between h-14">
+        <div className="mast">
+          <div className="flex items-center justify-between h-20">
             <Logo onClick={(e) => handleLinkClick({ id: 'hero', label: 'Home' }, e)} />
             <DesktopNav activeSection={currentLink} onLinkClick={handleLinkClick} />
             <div className="flex items-center gap-2.5 shrink-0">
-              <CommandPaletteTrigger />
+
               <ThemeToggle />
-              <motion.a
-                href="https://github.com/balaraj74"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-stone-900/90 border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-200 text-xs font-semibold hover:bg-stone-100 dark:hover:bg-stone-800 hover:border-brand-500/40 transition-all duration-300 shadow-sm"
-                whileHover={{ scale: 1.05, y: -1 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Github className="w-3.5 h-3.5" />
-                <span>GitHub</span>
-              </motion.a>
-              <motion.a
-                href="https://www.linkedin.com/in/balarajr/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-stone-900/90 border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-200 text-xs font-semibold hover:bg-stone-100 dark:hover:bg-stone-800 hover:border-[#0A66C2]/40 transition-all duration-300 shadow-sm"
-                whileHover={{ scale: 1.05, y: -1 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Linkedin className="w-3.5 h-3.5 text-[#0A66C2]" />
-                <span>LinkedIn</span>
-              </motion.a>
+              <Link href="/#contact" onClick={e=>handleLinkClick({ id: 'contact', label: 'Hire me' }, e)}
+                className="rounded-full px-4 py-2 text-sm font-semibold bg-stone-950 text-white dark:bg-white dark:text-stone-950 hover:bg-brand-600 hover:text-white transition-colors">Hire me ↗</Link>
               <motion.button
                 type="button"
                 aria-label="Toggle navigation menu"

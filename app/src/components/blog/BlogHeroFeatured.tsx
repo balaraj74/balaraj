@@ -11,23 +11,23 @@ export function BlogHeroFeatured({ post }: { post: BlogPostData }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], ['-8%', reduced ? '-8%' : '8%']);
+  const y = useTransform(scrollYProgress, [0, 1], ['-7%', '7%']);
 
   return (
     <div className="hero-rise mb-12" style={{ animationDelay: '0.15s' }}>
       <div ref={ref} data-cursor="Read" className="group relative overflow-hidden rounded-[clamp(24px,3vw,40px)] bg-stone-950 text-white min-h-[clamp(460px,66vh,680px)] flex items-end">
-        <motion.div className="absolute -inset-y-[10%] inset-x-0" style={{ y }}>
-          <Image src={blogCover(post)} alt="" fill preload sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105" />
+        <motion.div className="absolute -inset-y-[10%] inset-x-0" style={reduced ? {} : { y }}>
+          <Image src={blogCover(post)} alt="" fill preload sizes="94vw" className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105" />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent" />
 
         <div className="relative p-6 sm:p-10 lg:p-12 max-w-4xl">
           <div className="flex flex-wrap items-center gap-2.5 mb-4 text-xs font-bold uppercase tracking-widest">
-            <span className="px-3 py-1 rounded-full bg-brand-500 text-stone-950">Featured</span>
+            <span className="px-3 py-1 rounded-full bg-brand-500 text-white">Featured</span>
             <span className="text-brand-300">{post.category}</span>
           </div>
-          <h2 className="font-serif font-bold tracking-tight leading-[1.08] text-[clamp(1.9rem,4.6vw,3.75rem)]">
+          <h2 className="font-sans font-medium tracking-tight leading-[1.08] text-[clamp(1.9rem,4.6vw,3.75rem)]">
             <Link href={`/blogs/${post.slug}`} className="after:absolute after:inset-0">{post.title}</Link>
           </h2>
           <p className="mt-4 max-w-2xl text-sm sm:text-lg leading-relaxed text-stone-200 line-clamp-3">{post.description}</p>

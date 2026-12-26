@@ -15,9 +15,11 @@ export function ProseReveal({ html }: { html: string }) {
         entry.target.classList.add('is-in');
         observer.unobserve(entry.target);
       }
-    }, { rootMargin: '0px 0px -8% 0px' });
+    }, { rootMargin: '0px 0px 60px 0px' });
 
     for (const block of root.children) {
+      // Never hide text that was already visible before hydration.
+      if (block.getBoundingClientRect().top < window.innerHeight) continue;
       block.classList.add('prose-block');
       observer.observe(block);
     }
